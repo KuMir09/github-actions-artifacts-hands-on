@@ -24,7 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: download the text file
-        run: cp hello.txt ./artifacts/hello.txt
+        uses: actions/download-artifact@v4
+        with:
+          name: hello-artifact
+          path: ./artifacts
 
       - name: display the content
         run: cat ./artifacts/hello.txt
