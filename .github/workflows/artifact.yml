@@ -18,3 +18,13 @@ jobs:
       with:
         name: hello-artifact
         path: hello.txt
+
+  download:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: download the text file
+        run: cp hello.txt ./artifacts/hello.txt
+
+      - name: display the content
+        run: cat ./artifacts/hello.txt
